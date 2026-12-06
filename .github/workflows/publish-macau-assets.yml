@@ -1,0 +1,24 @@
+name: Import verified Macau 3D assets
+on:
+  push:
+    branches: [main]
+    paths: ['.github/macau-assets.lock']
+permissions:
+  contents: write
+concurrency: macau-3d-initial-import
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+      - run: python3 .github/import-macau-assets.py
+      - run: sha256sum --quiet -c SHA256SUMS.txt && node --test tools/test-tour-guide.mjs
+      - name: Publish reviewed bytes without overwriting newer history
+        run: |
+          git add dist/
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish verified Macau 3D assets'
+          git push origin HEAD:refs/heads/main

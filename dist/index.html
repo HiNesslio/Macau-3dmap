@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="從南灣天際線到路環老街，跟著澳泊 3D 地圖，一站一站遊澳門。">
+<title>遊覽澳門｜澳泊 ParkGo</title>
+<link rel="stylesheet" href="https://api.mapbox.com/mapbox-gl-js/v3.36.0/mapbox-gl.css">
+<link rel="stylesheet" href="./city.css?v=macau-port-lights-v28">
+<link rel="stylesheet" href="./tour.css?v=macau-guide-v29">
+</head>
+<body><main>
+<header class="tour-top"><a href="./" class="brand"><b aria-hidden="true">P</b>澳泊 ParkGo</a><a class="tour-top-link" href="#all-spots">全部地標 <span aria-hidden="true">↘</span></a></header>
+<div class="tour-layout">
+<aside class="tour-guide" id="tour-guide" aria-label="澳門地圖導覽">
+ <p class="eyebrow">澳門 · 互動 3D 導覽</p>
+ <h1>遊覽澳門</h1>
+ <div class="tour-switch" role="group" aria-label="選擇導覽路線">
+  <button type="button" data-tour-route="night" aria-pressed="true">澳門夜遊</button>
+  <button type="button" data-tour-route="day" aria-pressed="false">日間散步</button>
+ </div>
+ <div class="tour-current" aria-live="polite" aria-atomic="true">
+  <div class="tour-meta"><span>第 <b data-tour-count>01 / 03</b> 站</span><span data-tour-district>澳門半島</span></div>
+  <h2 data-tour-name>南灣天際線</h2>
+  <p data-tour-copy>從湖邊看向葡京與永利。留意新葡京的蓮瓣輪廓，以及湖畔與住宅樓群不同的燈光。</p>
+ </div>
+ <ol class="tour-stops" aria-label="導覽站點">
+  <li><button type="button" data-tour-step="0" aria-current="step"><b>01</b><span>南灣天際線</span></button></li>
+  <li><button type="button" data-tour-step="1"><b>02</b><span>西灣湖畔</span></button></li>
+  <li><button type="button" data-tour-step="2"><b>03</b><span>路環老街</span></button></li>
+ </ol>
+ <div class="tour-nav"><button type="button" data-tour-prev aria-label="上一站" disabled>←</button><button type="button" data-tour-next>下一站：西灣湖畔</button></div>
+ <p class="tour-hint">按站遊覽，也可以自己拖動、縮放地圖。</p>
+</aside>
+<section class="stage" aria-label="澳門互動地圖">
+ <div id="map" aria-label="Mapbox 澳門地圖"></div>
+ <span class="tour-map-caption" aria-hidden="true">GLB 模型預覽 · 非地圖截圖</span>
+ <div class="tools">
+  <details class="map-settings"><summary>地圖設定</summary><div class="map-settings-body">
+  <div class="compare" role="group" aria-label="建築圖層">
+   <button type="button" id="stock" aria-pressed="true" disabled>Mapbox 原版</button>
+   <button type="button" id="custom" aria-pressed="false" disabled>澳泊 3D</button>
+  </div>
+  <button id="clean-toggle" class="clean-toggle" type="button" aria-pressed="false" disabled>隱藏原版 3D 建築</button>
+  <button id="gallery-toggle" class="clean-toggle" type="button" aria-pressed="false" disabled>純景</button>
+  <button id="terrain-toggle" class="clean-toggle" type="button" aria-pressed="false" aria-describedby="terrain-explain" disabled>實際地形</button>
+  <div class="compare light-controls" role="group" aria-label="日夜光照">
+   <button type="button" data-light-preset="day" aria-pressed="true" disabled>日間</button>
+   <button type="button" data-light-preset="dusk" aria-pressed="false" disabled>黃昏</button>
+   <button type="button" data-light-preset="night" aria-pressed="false" disabled>夜景</button>
+  </div>
+  </div></details>
+  <p id="terrain-note" class="note" role="status" hidden></p>
+  <p id="map-note" class="note" role="status" aria-live="polite">正在載入底圖</p>
+ </div>
+ <p class="map-error" id="map-error" role="status" hidden></p>
+ <button class="reset" type="button" id="reset" disabled>重設鏡位</button>
+</section>
+</div>
+<div class="inspection" id="inspection" hidden><p id="inspection-text"></p><button id="inspection-close" type="button" aria-label="關閉建築資料">關閉</button></div>
+<details id="all-spots" class="tour-directory"><summary><span>自由探索</span><small>全部鏡位、地標、GLB 下載與地圖資料</small></summary>
+<section aria-labelledby="south-bay-title">
+<div class="section-head"><h2 id="south-bay-title">媽閣與南灣</h2><span>廟宇石級 · 城市入夜</span></div>
+<div class="landmarks" role="group" aria-label="媽閣及南灣鏡位">
+ <button type="button" data-scene="ama-temple" disabled>媽閣廟 · 沿石級上山</button>
+ <button type="button" data-scene="southBayNight" disabled>半島 · 南灣夜景</button>
+ <button type="button" data-scene="taipaNight" disabled>氹仔 · 市區夜景</button>
+ <button type="button" data-scene="coloaneNight" disabled>路環 · 老街夜景</button>
+ <button type="button" data-scene="campusNight" disabled>澳大 · 繁菊大道樓腳夜光</button>
+ <button type="button" data-scene="wynnMacau" disabled>永利澳門 · 湖畔正面</button>
+ <button type="button" data-scene="wynnEncore" disabled>萬利 · 金框冠頂</button>
+</div>
+<p>日間、黃昏同夜景可喺地圖切換。半島、氹仔及路環附近嘅自製樓宇入夜亮起約 40–80% 窗戶，各棟分布唔同。樓腳加返沿實際輪廓貼地嘅柔光；同路燈光暈係兩樣嘢。酒店、地標同表演湖按實景參考，唔係即時燈況。媽閣廟鏡位保留模型重建嘅石坡同石級。。</p>
+</section>
+<section aria-labelledby="sai-van-title">
+<div class="section-head"><h2 id="sai-van-title">西灣湖 · 民國大馬路</h2><span>湖岸榕樹 · 老屋與新樓</span></div>
+<div class="landmarks" role="group" aria-label="西灣湖鏡位">
+ <button type="button" data-scene="saiVan" disabled>西灣湖 · 隔湖望西望洋</button>
+ <button type="button" data-scene="saiVanShore" disabled>民國大馬路 · 榕樹同湖畔樓群</button>
+ <button type="button" data-scene="saiVanNight" disabled>西灣湖 · 入夜</button>
+ <button type="button" data-scene="penha" disabled>主教山聖堂 · 近睇</button>
+</div>
+<p>沿用 Mapbox 湖面同西望洋山地形，加返<a href="https://www.gov.mo/zh-hant/wp-content/uploads/sites/4/2018/01/bookC.pdf#page=63">民國大馬路實景</a>見到嘅榕樹、海旁石堤同臨湖建築。樹位按實景分布演繹，唔係逐棵測量。夜景窗燈只喺附近樓群載入，唔代替實時燈況。</p>
+</section>
+<section aria-labelledby="relief-title"><div class="section-head"><h2 id="relief-title">路環老街與山勢</h2><span>彩色小屋 · 實際地形對照</span></div>
+<div class="landmarks" role="group" aria-label="路環街景與地形">
+ <button type="button" data-scene="coloaneVillage" disabled>路環 · 彩色小屋</button>
+ <button type="button" id="terrain-hill" disabled>路環 · 平視疊石塘山</button>
+</div>
+<p id="terrain-explain">「實際地形」按 Mapbox 高程資料畫出整片斜坡同山脊，山高維持 1×；陰影只係令斜坡更易睇到。東望洋沿用原本燈塔同炮台模型，唔額外墊高。未逐棟貼地嘅斜坡街區會保留 Mapbox 原版；撳「實際地形」可切換平面對照。小屋色彩依<a href="https://www.macaotourism.gov.mo/en/step-out-macao/coloane">路環街景</a>演繹，唔係逐棟查色。</p>
+<details><summary>睇屋頂修正與彩色小屋對照</summary><figure><img src="./coloane-roofs-preview.webp" alt="展覽廳屋頂及屋腳、路環聖堂屋頂修正與彩色小屋模型" width="1064" height="1180" loading="lazy"><figcaption>由地圖用嘅 GLB 直接渲染，唔係實景照片。</figcaption></figure></details>
+</section>
+<section aria-labelledby="scenic-title"><div class="section-head"><h2 id="scenic-title">山、老屋與前地</h2><span>四組澳門實景重建</span></div>
+<div class="landmarks" role="group" aria-label="東望洋、氹仔及路環城景">
+ <button type="button" data-scene="guiaRidge" disabled>松山 · 由山腳望燈塔</button>
+ <button type="button" data-scene="guia" disabled>東望洋 · 燈塔與小教堂</button>
+ <button type="button" data-scene="guiaLantern" disabled>東望洋 · 近睇紅頂燈室</button>
+ <button type="button" data-scene="guiaTerrace" disabled>東望洋 · 俯瞰炮台</button>
+ <button type="button" data-scene="taipa-houses" disabled>龍環葡韻 · 五座老屋</button>
+ <button type="button" data-scene="taipaVerandas" disabled>龍環葡韻 · 近睇門廊</button>
+ <button type="button" data-scene="coloane-chapel" disabled>路環 · 聖堂與葡石前地</button>
+ <button type="button" data-scene="kun-iam" disabled>皇朝 · 觀音像正面</button>
+ <button type="button" data-scene="kunIamHarbour" disabled>皇朝 · 觀音蓮座與堤道</button>
+ <button type="button" data-scene="coloaneWaterfront" disabled>路環 · 由海邊望入老街</button>
+</div>
+<p>以 <a href="https://www.wh.mo/en/site/detail/25">澳門世界遺產</a>、<a href="https://www.gcs.gov.mo/news/detail/zh-hans/M20Ha9j9e6">新聞局龍環葡韻相片</a>、<a href="https://content.macaotourism.gov.mo/uploads/mgto_planyourtrip/WalkingTour8_EN.pdf#page=2">旅遊局路環步行圖</a>及<a href="https://www.gcs.gov.mo/news/detail/zh-hant/M25CaJLXYM">新聞局觀音蓮花苑相片</a>為參考；保留原位置，重畫輪廓同材質。</p>
+<details><summary>睇新模型同精修細節</summary><figure>
+<img src="./heritage-previews.webp" alt="龍環葡韻走馬式拱廊、東望洋紅頂燈室及皇朝觀音蓮花苑的 3D 模型" width="1064" height="1180" loading="lazy">
+<figcaption>角度圖由地圖用嘅 GLB 直接渲染，唔係航拍照。</figcaption></figure></details>
+</section>
+<section aria-labelledby="old-quarters-title">
+<div class="section-head"><h2 id="old-quarters-title">澳門舊區 · 四種街樓</h2><span>實景參考 · 原創模型</span></div>
+<div class="landmarks" role="group" aria-label="澳門舊區鏡位">
+ <button type="button" data-scene="manduco" disabled>下環街 · 窄面街舖</button>
+ <button type="button" data-scene="iaohon" disabled>祐漢 · 七棟樓群</button>
+ <button type="button" data-scene="haksavan" disabled>黑沙環 · 新美安一帶</button>
+ <button type="button" data-scene="sanMeiCourt" disabled>新美安 · 俯瞰天井</button>
+ <button type="button" data-scene="faichikei" disabled>筷子基 · 北街與沙梨頭北街</button>
+ <button type="button" data-scene="wengHoi" disabled>筷子基 · 宏開大廈屋頂</button>
+</div>
+<p id="old-quarter-count"></p>
+<p>舊區鏡位切到平面底圖，以免精修樓群被地形遮住。立面、招牌節奏同用色參考實景，不直接貼街景相片。</p>
+<details><summary>睇四區模型更新前後</summary><figure><img src="./old-quarters-compare.webp" alt="下環街、祐漢、黑沙環新美安及筷子基四區同鏡位 GLB 更新前後比較" width="1012" height="1282" loading="lazy"><figcaption>直接用地圖會載入嘅 GLB 渲染，唔係實景照片或互動地圖截圖。</figcaption></figure></details>
+<details><summary>睇實景參考</summary><p><a href="https://note.com/charm_ibis8887/n/ncc390bf6d81e">下環街實拍</a>、<a href="https://www.macaumemory.mo/interaction/memory_c94b61713df849e484170e8bdf5e2a2b">祐漢七棟樓</a>、<a href="https://m.thepaper.cn/newsDetail_forward_32247721">黑沙環新美安大廈實拍</a>、<a href="https://www.exmoo.com/article/196447.html">筷子基沙梨頭北街實拍</a>。保留 OpenStreetMap 建築輪廓；已有高度沿用，未標示高度仍為估算。</p></details>
+</section>
+<section aria-labelledby="amia-title"><div class="section-head"><h2 id="amia-title">友誼大馬路</h2><span>新口岸街景</span></div>
+<div class="landmarks" role="group" aria-label="友誼大馬路鏡位"><button type="button" data-scene="amizade" disabled>近睇友誼大馬路</button></div>
+<p>金輝閣等四座樓保留共用裙樓，塔身由平台開始，唔再同裙樓重複畫外牆。</p>
+<details><summary>睇修正前後</summary><figure><img src="./amizade-compare.webp" width="1064" height="392" loading="lazy" alt="友誼大馬路修正前後：裙樓的牆由兩層重疊改為單一外牆"><figcaption>用相同鏡位渲染新舊 GLB，比較裙樓外牆。</figcaption></figure></details></section>
+
+<section aria-labelledby="station-title"><div class="section-head"><h2 id="station-title">全線輕軌車站</h2><span>3 條營運路線 · 15 個站名</span></div>
+<div class="station-controls">
+<label for="station-picker">跳到車站</label>
+<select id="station-picker" disabled><option value="">選擇車站</option></select>
+<a id="station-model-link" hidden>下載車站 GLB</a>
+</div>
+<p id="station-detail" hidden></p>
+<p>蓮花分開兩線月台；協和醫院係一組轉乘站。媽閣只建地面出入口；橫琴只標出地底站，唔另加地面站屋。</p>
+<details id="station-previews"><summary>睇 16 組車站模型及橫琴剖面</summary><figure>
+<img src="./station-previews.webp" width="1050" height="1590" loading="lazy" alt="澳門三條營運輕軌線的車站模型，包括兩個蓮花月台與橫琴地下剖面">
+<figcaption>由 GLB 直接輸出，唔係實景或 Mapbox 截圖。外觀按照片重建，並非測繪。</figcaption>
+</figure></details>
+</section>
+<section aria-labelledby="science-title"><div class="section-head"><h2 id="science-title">澳門科學館</h2><span>玻璃橋及扶梯重新對位</span></div>
+<div class="landmarks" role="group" aria-label="科學館鏡位">
+ <button type="button" data-scene="scienceStreet" disabled>科學館 · 街面</button>
+ <button type="button" data-scene="scienceAbove" disabled>科學館 · 俯瞰</button>
+</div>
+
+</section>
+<section aria-labelledby="style-title"><div class="section-head"><h2 id="style-title">五類建築</h2><span>撳一下跳去代表街區</span></div>
+<div class="cards" role="group" aria-label="建築示範區域">
+ <button type="button" data-scene="historic" disabled><i style="--swatch:#d4a071"></i><strong>歷史低層</strong><small>議事亭前地</small></button>
+ <button type="button" data-scene="tonglau" disabled><i style="--swatch:#75896e"></i><strong>舊區唐樓</strong><small>十月初五日街</small></button>
+ <button type="button" data-scene="residence" disabled><i style="--swatch:#b99579"></i><strong>現代住宅塔樓</strong><small>皇朝住宅群</small></button>
+ <button type="button" data-scene="glass" disabled><i style="--swatch:#608aa3"></i><strong>玻璃商廈</strong><small>新口岸商業中心</small></button>
+ <button type="button" data-scene="hotel" disabled><i style="--swatch:#bc8a45"></i><strong>酒店度假村</strong><small>路氹城</small></button>
+</div></section>
+<section aria-labelledby="near-title"><div class="section-head"><h2 id="near-title">街景近睇</h2><span>更新後的重點街區</span></div>
+<div class="landmarks" role="group" aria-label="街景近睇">
+ <button type="button" data-scene="rosary" disabled>玫瑰堂</button>
+ <button type="button" data-scene="felicidade" disabled>福隆新街</button>
+</div></section>
+<section aria-labelledby="roof-title"><div class="section-head"><h2 id="roof-title">俯瞰屋頂</h2><span>對照三種街區</span></div>
+<div class="landmarks" role="group" aria-label="俯瞰屋頂">
+ <button type="button" data-scene="roofHarbour" disabled>內港舊區</button>
+ <button type="button" data-scene="roofNorth" disabled>祐漢住宅</button>
+ <button type="button" data-scene="roofTaipa" disabled>氹仔舊城</button>
+</div></section>
+<section aria-labelledby="port-title">
+<div class="section-head"><h2 id="port-title">碼頭、機場與口岸</h2><span>獨立外觀模型 · 保留原有道路</span></div>
+<div id="port-views" class="landmarks" role="group" aria-label="碼頭、機場及口岸鏡位"></div>
+<p>按公開外觀相片同 OpenStreetMap 輪廓重建，唔包括內部。歷史關閘拱門同現代邊檢大樓分開。</p>
+<details><summary>下載獨立 GLB</summary><div class="landmarks" id="port-downloads"></div></details>
+</section>
+<section aria-labelledby="land-title"><div class="section-head"><h2 id="land-title">獨立地標</h2><span>按實景輪廓重畫</span></div><div class="landmarks" id="landmarks"></div></section>
+<section aria-labelledby="upload-title"><div class="section-head"><h2 id="upload-title">你提供的 3D 模型</h2><span>按 OpenStreetMap 放上地圖</span></div>
+<div class="landmarks" role="group" aria-label="模型鏡位與圖層">
+ <button type="button" data-scene="senadoModel" disabled>議事亭前地</button>
+ <button type="button" data-scene="railTaipa" disabled>氹仔線 · 路氹西</button>
+ <button type="button" data-scene="railTransfer" disabled>蓮花 · 協和醫院</button>
+ <button id="rail-toggle" type="button" aria-pressed="false" disabled>輕軌 3D</button>
+ 
+</div>
+<p>輕軌係 3D 示範，唔係即時車位。只顯示對得上 OSM 嘅地面以上路段；高度及少量地標朝向係模型估算。</p></section>
+<section aria-labelledby="resort-title"><div class="section-head"><h2 id="resort-title">路氹地標與亞馬喇中銀</h2><span>多角度實景精修</span></div>
+<div class="landmarks" role="group" aria-label="精修地標鏡位">
+ <button type="button" data-scene="bankFront" disabled>中銀 · 街面</button>
+ <button type="button" data-scene="bankAerial" disabled>中銀 · 俯瞰</button>
+</div></section>
+<details id="resorts-angles"><summary>睇四個路氹地標同中銀嘅多角度模型</summary><figure>
+<img src="./resorts-comparison.webp" width="1080" height="1540" loading="lazy" alt="威尼斯人、倫敦人、巴黎人、銀河與亞馬喇中銀大廈，每座各兩個角度">
+<figcaption>由 GLB 模型直接輸出，非實景或 Mapbox 截圖。</figcaption>
+</figure><p><a href="./city/m-bank.glb?v=macau-port-lights-v28" download="ParkGo-Bank-of-China-Macau.glb">下載亞馬喇中銀 GLB</a></p></details>
+<section aria-labelledby="lisboa-title"><div class="section-head"><h2 id="lisboa-title">葡京 × 新葡京</h2><span>多角度模型</span></div>
+<div class="landmarks" role="group" aria-label="葡京與新葡京觀景鏡位">
+ <button type="button" data-scene="lisboaStreet" disabled>葡京 · 街面</button>
+ <button type="button" data-scene="lisboaRoof" disabled>葡京 · 俯瞰</button>
+ <button type="button" data-scene="grandFront" disabled>新葡京 · 正面</button>
+ <button type="button" data-scene="grandSide" disabled>新葡京 · 側面</button>
+</div></section>
+<details id="lisboa-comparison"><summary>睇葡京、新葡京多角度對照</summary><figure>
+<img src="./lisboa-comparison.webp" width="1056" height="1390" loading="lazy" alt="葡京及新葡京同角度前後對照，呈現圓塔與屋頂、蓮花正面及側面輪廓">
+<figcaption>左：舊模型。右：新版 GLB。同角度模型輸出，非 Mapbox 截圖。</figcaption>
+</figure><p><a href="./city/m-lisboa.glb?v=lisboa-detail-v1" download="ParkGo-Hotel-Lisboa.glb">下載葡京 GLB</a> · <a href="./city/m-grand.glb?v=lisboa-detail-v1" download="ParkGo-Grand-Lisboa.glb">下載新葡京 GLB</a></p></details>
+<details id="roof-comparison"><summary>睇屋頂更新前後</summary><figure>
+<img src="./roof-comparison.webp" width="1064" height="1168" loading="lazy" alt="三個澳門街區的模型，同角度比較灰色舊屋頂與新版瓦、棚及平頂材質">
+<figcaption>左：上一版。右：屋頂及外牆更新後。由 3D 模型直接輸出，非實景照片或 Mapbox 截圖。</figcaption>
+</figure></details>
+<details id="comparison"><summary>睇上一輪特色立面更新</summary><figure>
+<img src="./facade-comparison.webp" width="856" height="1269" loading="lazy" alt="玫瑰堂、福隆新街、皇朝住宅區及葡京酒店新舊模型對照，左邊為上一版，右邊為按街景重畫版">
+<figcaption>左：上一版。右：特色立面更新後。由 3D 模型直接輸出，非 Mapbox 截圖。</figcaption>
+</figure></details>
+<details id="data"><summary>資料覆蓋、估算高度及實景參考</summary><p id="coverage">正在讀取資料…</p>
+<p>模型按建築輪廓分區載入；遠看只換地標，放大先換附近普通樓。資料未覆蓋或未載入的位置維持 Mapbox 原版。立面係按類型設計，並非逐戶實景或官方 3D 貼圖。</p>
+<p>建築輪廓及可用標註高度：<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>（ODbL）。地圖可點建築查高度來源。</p>
+<ul>
+<li>輕軌：<a href="https://www.mlm.com.mo/tc/route.html">營運路線與車站</a>、<a href="https://www.arup.com/projects/macau-light-rapid-transit-seac-pai-van-line/">協和醫院與石排灣設計圖</a>、<a href="https://www.gcs.gov.mo/news/detail/en/M24ABin5XF">媽閣航拍</a>、<a href="https://www.arup.com/news/macau-lrt-hengqin-line-opens-enhancing-connectivity-in-the-greater-bay-area/">橫琴站照片</a>、<a href="https://commons.wikimedia.org/wiki/Category:Cotai_West_Station">路氹西街景及月台照片</a>。</li>
+<li>科學館：<a href="https://web.p-t-group.com/en/project-detail.php?projects_id=165">P&amp;T 多角度竣工照</a>、<a href="https://pei-architects.com/projects/macau-science-center/">PEI Architects</a>及<a href="https://www.openstreetmap.org/relation/2590433">OSM 場地輪廓</a>。</li>
+<li><a href="https://www.gcs.gov.mo/news/detail/en/N15DPfwKfj">新聞局：內港航拍</a>、<a href="https://www.macaumemory.mo/interaction/memory_c94b61713df849e484170e8bdf5e2a2b">澳門記憶：祐漢七棟樓</a>及<a href="https://x.com/macaotourism_jp/status/1189103918300577792">氹仔舊城區航拍</a>，用作瓦頂、天台、金屬棚及住宅外牆的街區風格參考。屋頂按街區與輪廓生成，並非逐棟測繪；沒有使用原照片作貼圖。</li>
+<li><a href="https://www.culturalheritage.mo/detail/99971">文化局：玫瑰堂</a>及<a href="https://www.culturalheritage.mo/detail/99924">仁慈堂</a>，參考巴洛克正面、綠門窗、花崗石柱基和白色券廊。</li>
+<li><a href="https://www.gcs.gov.mo/news/detail/zh-hant/M26JIBtEL7">新聞局：福隆新街建築</a>及<a href="https://www.gcs.gov.mo/news/detail/zh-hant/N21BTOgKyX">十月初五街街景</a>，參考低樓木門窗、窄鋪面和簷篷。欄杆、招牌底板及冷氣機屬風格化細節。</li>
+<li><a href="https://mo.centanet.com/EstatesHandBook/details?id=be3c6257-5a44-420e-8179-864ea6f8fc4a">東南亞花園外觀</a>及<a href="https://web.p-t-group.com/en/project-detail.php?projects_id=155">P&amp;T 建築案例</a>，參考住宅窗格、露台、玻璃幕牆和裙樓分段。</li>
+<li><a href="https://art.sjmresorts.com/en/voice-tour/hotel-lisboa-macau">澳娛綜合：葡京酒店</a>及<a href="https://www.genyield.com.mo/index.php/index/project/project_details?id=118">振耀：葡京航拍</a>，參考圓塔、翼樓與三座穹頂。<a href="https://www.heintges.com/featured-projects/grand-lisboa-hotel-%26-casino">Heintges：新葡京幕牆</a>及<a href="https://www.grandlisboa.com/en/about-us">新葡京酒店</a>，參考扇形塔身及菱格玻璃裙樓。<a href="https://macaonews.org/life/history/macau-hotel-lisboa-designer-lo-wing-cheung-eric-cumine-macao/">葡京設計訪談</a>、<a href="https://mollerarchitects.com/project/macau-tower">Moller Architects：澳門旅遊塔</a>。</li>
+<li>路氹四個 GLB 參考<a href="https://www.aalborgwhite.com/projects/venetian-macao-resort-hotel-grc-elements">威尼斯人立面與運河</a>、<a href="https://www.arup.com/en-us/projects/the-londoner-macao/">Arup 倫敦人</a>、<a id="paris-ref" href="https://www.aedas.com/en/project/the-parisian-macao/">Aedas 巴黎人</a>及<a href="https://cla.asia/project/galaxy-macau">銀河度假平台</a>。</li>
+<li>亞馬喇中銀參考<a href="https://web.p-t-group.com/en/project-detail.php?projects_id=403&amp;projects_name=Bank-of-China">P&amp;T 建築實景</a>及<a href="https://www.skyscrapercenter.com/building/bank-of-china/3179">CTBUH 163 米建築高度</a>。全部係風格模型，並非測繪。</li>
+</ul></details>
+
+</details>
+<footer><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a><a href="https://www.mapbox.com/about/maps">© Mapbox</a><span>3D 導覽試作 · 不提供路線導航或即時班次</span></footer>
+<footer class="public-bundle-note"><p>公開套件：部分上載模型及街道設施不包括在內；相關位置保留原版底圖。<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors（ODbL）</a>。</p></footer></main>
+<script defer src="https://api.mapbox.com/mapbox-gl-js/v3.36.0/mapbox-gl.js"></script><script defer src="./mapbox-config.js"></script><script type="module" src="./city-view.mjs?v=macau-guide-v29"></script>
+</body></html>
