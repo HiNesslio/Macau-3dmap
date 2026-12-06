@@ -2,9 +2,9 @@
 
 沿着南灣看城景、在西灣湖散步，再到路環老街。這是澳泊的 3D 澳門導覽網頁與 GLB 模型庫。
 
-[**遊覽澳門 ↗**](https://parkgo-senado-3d.chi-lio.chatgpt.site/) · [瀏覽模型清單](docs/models.md) · [本機開啟](#本機開啟)
+[瀏覽模型清單](docs/models.md) · [本機開啟](#本機開啟)
 
-[![澳泊 3D 夜景預覽：南灣沿岸的樓宇與窗燈](dist/tour-night-poster.webp)](https://parkgo-senado-3d.chi-lio.chatgpt.site/)
+![以專案實際 GLB 畫成的澳門地標：澳門旅遊塔、新葡京、大三巴牌坊](assets/readme/macau-landmarks.svg)
 
 ## 走一趟澳門
 
