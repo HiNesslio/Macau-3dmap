@@ -1,6 +1,6 @@
 # GLB 模型索引
 
-844 個 GLB：391 個地圖建築分區、25 個地標、16 個輕軌站模型、412 個夜間燈光分區或模型。夜間資產是疊加層，不一定可獨立渲染。
+860 個 GLB：391 個地圖建築分區、27 個地標、16 個輕軌站模型、414 個獨立夜間燈光分區或模型，另有 12 個街道、季節佈置及共用夜間 GLB。夜間資產是疊加層，不一定可獨立渲染。
 
 ## 地標
 
@@ -31,6 +31,8 @@
 | 澳門旅遊塔 | [macau-tower](../dist/imports/macau-tower.glb) |
 | 大三巴牌坊 | [ruins-st-pauls](../dist/imports/ruins-st-pauls.glb) |
 | 關閘拱門 | [barrier-gate](../dist/imports/barrier-gate.glb) |
+| 澳門科學館 | [science-refined](../dist/imports/science-refined.glb) |
+| 議事亭前地 | [senado-facades](../dist/imports/senado-facades.glb) |
 
 ## 輕軌車站
 
@@ -53,12 +55,15 @@
 | 氹仔碼頭 | [lrt-taipa-ferry-terminal](../dist/stations/lrt-taipa-ferry-terminal.glb) |
 | 橫琴 | [lrt-hengqin](../dist/stations/lrt-hengqin.glb) |
 
+## 街道設施
+
+- [巴士站亭](../dist/imports/bus_stop.glb)、[站牌](../dist/imports/bus_stop_pole.glb)、[M277 站牌](../dist/imports/bus_stop_pole_m277.glb)。
+- [路燈](../dist/imports/street_lamp.glb)、[闊葉樹](../dist/imports/tree_broadleaf.glb)、[針葉樹](../dist/imports/tree_conifer.glb)。
+- [議事亭前地噴水池](../dist/imports/senado-fountain.glb)、[節慶佈置](../dist/imports/senado-christmas.glb)。
+- 共用的站亭、站牌及路燈夜間資產在 [dist/imports](../dist/imports)。佈置位置見 [roadside.json](../dist/city/roadside.json)。
+
 ## 發佈範圍
 
-線上站有額外的外部或上載資產；網頁能顯示它們，不等於已有公開再分發權。待來源與授權確認：
-
-- 澳門科學館、議事亭前地的上載模型或衍生版本。
-- 匯入的巴士站牌、候車亭、路燈、樹木及其衍生版本。
-- 含 Mapbox 高程資料的預烘焙版本不在此套件內，Mapbox 底圖及地形服務不重新分發。
+Mapbox 底圖與預烘焙的高程版本不重新分發；額外的輕軌軌道匯入件也不在這次發佈範圍。輕軌站模型仍包含在庫內。
 
 [來源及授權](../ATTRIBUTION.md) · [GLB 檔案校驗](../SHA256SUMS.txt)

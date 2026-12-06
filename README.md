@@ -1,6 +1,6 @@
 # Macau-3dmap · 遊覽澳門
 
-沿住南灣看城景、在西灣湖散步，再到路環老街。這是澳泊的 3D 澳門導覽網頁與 GLB 模型庫。
+沿着南灣看城景、在西灣湖散步，再到路環老街。這是澳泊的 3D 澳門導覽網頁與 GLB 模型庫。
 
 [**遊覽澳門 ↗**](https://parkgo-senado-3d.chi-lio.chatgpt.site/) · [瀏覽模型清單](docs/models.md) · [本機開啟](#本機開啟)
 
@@ -29,4 +29,4 @@ python3 -m http.server 8080 --directory dist
 
 ## 資料來源與授權
 
-建築及地理資料來自 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。Mapbox 底圖不隨套件分發。此候選套件不包含來源未核實的上載模型及衍生資產，內容因此與線上版不完全相同。澳泊原創 GLB 採 CC BY 4.0，自有網頁程式碼採 MIT。詳見[授權](LICENSE.md)、[來源](ATTRIBUTION.md)與[發佈範圍](docs/models.md#發佈範圍)。
+建築及地理資料來自 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。Mapbox 底圖不隨套件分發。庫內包括科學館、議事亭前地，以及巴士站、路燈、樹木等街道設施。Mapbox 預烘焙高程及額外的輕軌軌道匯入件不在這次發佈範圍。澳泊原創 GLB 採 CC BY 4.0，自有網頁程式碼採 MIT。詳見[授權](LICENSE.md)、[來源](ATTRIBUTION.md)與[發佈範圍](docs/models.md#發佈範圍)。

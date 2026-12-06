@@ -15,6 +15,7 @@ jobs:
         with:
           ref: ${{ github.sha }}
       - run: python3 .github/import-macau-assets.py
+      - run: python3 .github/extend-macau-manifest.py
       - run: sha256sum --quiet -c SHA256SUMS.txt && node --test tools/test-tour-guide.mjs
       - name: Publish reviewed bytes without overwriting newer history
         run: |

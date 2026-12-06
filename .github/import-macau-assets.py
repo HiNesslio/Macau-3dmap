@@ -19,6 +19,11 @@ def checked_download(item):
     assert not any(part in ('.', '..') for part in target.parts)
     assert target.name not in ('mapbox-config.js', 'index.html', 'manifest.json')
     assert len(digest) == 64 and 0 < int(count) < 8_000_000
+    if target.exists():
+        body = target.read_bytes()
+        if len(body) != int(count) or sha256(body).hexdigest() != digest:
+            raise ValueError('existing file failed review hash: ' + name)
+        return name
     for attempt in range(3):
         try:
             url = ORIGIN + '/' + name.removeprefix('dist/')
