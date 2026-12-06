@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "coordinateSystem": "WGS84 [longitude, latitude]",
+  "presentation": "manual",
+  "routes": [
+    {
+      "id": "night",
+      "label": "澳門夜遊",
+      "preset": "night",
+      "stops": [
+        {
+          "scene": "southBayNight",
+          "name": "南灣天際線",
+          "district": "澳門半島",
+          "description": "從湖邊看向葡京與永利。留意新葡京的蓮瓣輪廓，以及湖畔與住宅樓群不同的燈光。",
+          "camera": {
+            "center": [
+              113.54487,
+              22.18948
+            ],
+            "zoom": 16.43,
+            "bearing": 20,
+            "pitch": 54
+          }
+        },
+        {
+          "scene": "saiVanNight",
+          "name": "西灣湖畔",
+          "district": "澳門半島",
+          "description": "把鏡頭拉低，沿民國大馬路看榕樹、石堤和湖畔老屋。轉向山上，可看到主教山聖堂。",
+          "camera": {
+            "center": [
+              113.5341,
+              22.18359
+            ],
+            "zoom": 16.6,
+            "bearing": -33,
+            "pitch": 61
+          }
+        },
+        {
+          "scene": "busColoaneNight",
+          "name": "路環老街",
+          "district": "路環",
+          "description": "放慢腳步，近看彩色小屋、候車亭下的暖光和街角樹影。沿岸轉一轉鏡頭，看看海旁小屋的屋頂。",
+          "camera": {
+            "center": [
+              113.55174,
+              22.11821
+            ],
+            "zoom": 19.2,
+            "bearing": 23,
+            "pitch": 61
+          }
+        }
+      ]
+    },
+    {
+      "id": "day",
+      "label": "日間散步",
+      "preset": "day",
+      "stops": [
+        {
+          "scene": "historic",
+          "name": "議事亭前地",
+          "district": "澳門半島",
+          "description": "從噴水池向兩邊看，葡石地面把廣場與兩旁的歷史立面連起來。",
+          "camera": {
+            "center": [
+              113.53985,
+              22.19353
+            ],
+            "zoom": 17.7,
+            "bearing": 31,
+            "pitch": 56
+          }
+        },
+        {
+          "scene": "taipa-houses",
+          "name": "龍環葡韻",
+          "district": "氹仔",
+          "description": "看五座薄荷綠葡式老屋，再拉近地面層的走馬式拱廊。",
+          "camera": {
+            "center": [
+              113.55988,
+              22.154
+            ],
+            "zoom": 18.28,
+            "bearing": -27,
+            "pitch": 48
+          }
+        },
+        {
+          "scene": "coloaneWaterfront",
+          "name": "路環海旁",
+          "district": "路環",
+          "description": "由水邊回望老街，彩色小屋、瓦頂與聖堂在同一個鏡位。",
+          "camera": {
+            "center": [
+              113.55117,
+              22.11697
+            ],
+            "zoom": 18.37,
+            "bearing": 85,
+            "pitch": 33
+          }
+        }
+      ]
+    }
+  ]
+}

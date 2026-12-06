@@ -1,0 +1,82 @@
+:root{--paper:#f6f5ee;--ink:#203e35;--muted:#50665b;--rule:#d9dfd3;--accent:#215a4a;color:var(--ink);background:var(--paper)}
+main{max-width:1570px;padding:16px clamp(14px,3vw,47px) 32px}
+.tour-top{padding-bottom:15px;border-bottom:1px solid var(--rule);margin-bottom:20px}
+.tour-top .brand{font-size:.96rem}.tour-top .brand b{width:30px;height:30px;border-radius:8px;background:#dbeadc}
+.tour-top-link{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-size:.84rem;font-weight:690;padding:8px 0}
+.tour-layout{display:grid;grid-template-columns:minmax(250px,315px) minmax(0,1fr);align-items:start;gap:clamp(20px,3.4vw,56px)}
+.tour-guide{padding:clamp(8px,4vh,40px) 0 0;min-width:0}
+.tour-guide .eyebrow{font-size:.74rem;letter-spacing:.14em;color:#527265}
+.tour-guide h1{font-size:clamp(2.7rem,4vw,4.1rem);letter-spacing:-.05em;line-height:1.12;margin:.3rem 0 1rem;font-weight:760}
+.tour-switch{display:flex;gap:4px;background:#e9ebe0;padding:4px;border-radius:12px;width:fit-content}
+.tour-switch button,.tour-nav button,.tour-stops button{font:inherit;color:inherit;cursor:pointer}
+.tour-switch button{padding:8px 14px;border:0;border-radius:8px;background:none;font-weight:690;font-size:.84rem}
+.tour-switch button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px #203e3520}
+.tour-current{padding:25px 0 12px;margin:0 0 1px}
+.tour-meta{display:flex;align-items:center;justify-content:space-between;gap:.6rem;color:var(--muted);font-size:.74rem;font-weight:690}
+.tour-meta span:last-child{border:1px solid var(--rule);border-radius:99px;padding:3px 9px}
+.tour-meta b,.tour-stops b{font-variant-numeric:tabular-nums}
+.tour-current h2{margin:.48rem 0 .40rem;font-size:clamp(1.55rem,2.1vw,2.1rem)}
+.tour-current p{margin:0;font-size:.92rem;line-height:1.7;color:#405b50;min-height:4.6em}
+.tour-stops{padding:0;margin:8px 0 19px;list-style:none;border-top:1px solid var(--rule)}
+.tour-stops button{width:100%;display:flex;align-items:center;gap:12px;min-height:41px;padding:7px 8px;background:none;border:0;border-bottom:1px solid var(--rule);text-align:left;font-size:.88rem}
+.tour-stops button[aria-current]{background:#e4eee5;font-weight:720;border-left:3px solid #326854;padding-left:5px}
+.tour-stops b{font-size:.71rem;color:#567266}
+.tour-nav{display:grid;grid-template-columns:46px minmax(0,1fr);gap:8px}
+.tour-nav button{min-height:46px;padding:7px 10px;border-radius:11px;border:1px solid #b7c8b9;background:none;font-weight:690;font-size:.86rem}
+.tour-nav button:last-child{background:#235747;border-color:#235747;color:#fff}
+.tour-nav button[disabled]{opacity:.45}
+.tour-hint{font-size:.76rem;color:#50665b;margin:10px 0 0}
+.tour-layout .stage{height:clamp(490px,calc(100dvh - 104px),850px);border-radius:18px;background:#142439 url("./tour-night-poster.webp") center/cover no-repeat;border-color:#a9bbb2}
+.tour-map-caption{position:absolute;inset:auto auto 38px 20px;color:#abc9b8aa;font-size:.69rem;letter-spacing:.21em;pointer-events:none}
+body[data-map=ready] .tour-map-caption{display:none}
+.tour-layout .tools{top:12px;left:12px;max-width:calc(100% - 66px)}
+.map-settings{width:max-content;margin:0;max-width:100%;padding:0;border:0;pointer-events:auto}
+.map-settings summary{width:max-content;background:#f8faf4;border:1px solid #d4dfd5;border-radius:9px;padding:8px 11px;color:#20483a;font-size:.81rem;list-style:none;box-shadow:0 2px 10px #0e20223b}
+.map-settings summary::-webkit-details-marker{display:none}
+.map-settings summary::after{content:' ▾';padding-left:4px}
+.map-settings[open] summary::after{content:' ▴'}
+.map-settings-body{padding:7px;margin-top:5px;background:#f6f8f0;border:1px solid #d4dfd5;border-radius:12px;width:min(245px,100%);box-shadow:0 6px 24px #091c2455}
+.map-settings-body .compare{box-shadow:none}
+.tour-layout .note{font-size:.72rem;max-width:min(100%,300px)}
+.tour-layout .reset{font-size:.76rem;padding:7px 9px}
+.tour-directory{margin-top:20px;padding:0;border-top:1px solid var(--rule)}
+.tour-directory>summary{padding:14px 0;display:flex;flex-wrap:wrap;gap:0 12px;align-items:baseline}
+.tour-directory>summary span{font-size:1rem}.tour-directory>summary small{color:#526a5d;font-size:.79rem;font-weight:500}
+.tour-directory>summary::after{content:'+';margin-left:auto;font-size:1.1rem}
+.tour-directory[open]>summary::after{content:'−'}
+.tour-directory>section{margin:0 0 14px;padding:5px 0 9px;border-bottom:1px solid #e3e7df;color:#41594f}
+.tour-directory>section>p{font-size:.86rem}
+@media(max-width:810px){
+ .tour-layout{grid-template-columns:minmax(207px,245px) minmax(0,1fr);gap:19px}
+ .tour-current p{min-height:0}
+}
+@media(max-width:650px){
+ main{padding-top:9px}
+ .tour-top{padding-bottom:9px;margin-bottom:10px}
+ .tour-layout{display:flex;flex-direction:column;align-items:stretch;gap:0}
+ .tour-guide{display:contents}
+ .tour-guide .eyebrow{order:0;font-size:.67rem;margin-top:2px}
+ .tour-guide h1{order:1;font-size:2.2rem;margin:.14rem 0 .52rem}
+ .tour-switch{order:2;margin:0 0 9px}
+ .tour-switch button{padding:7px 12px;min-height:38px}
+ .tour-layout .stage{order:3;height:clamp(270px,43dvh,465px);border-radius:13px}
+ .tour-current{order:4;padding:13px 1px 7px}
+ .tour-current h2{margin:.28rem 0 .22rem;font-size:1.35rem}
+ .tour-current p{font-size:.84rem;line-height:1.49;min-height:0}
+ .tour-nav{order:5;margin:3px 0 9px}
+ .tour-stops{order:6;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0;border-top:0}
+ .tour-stops button{min-height:44px;gap:5px;font-size:.73rem;padding:4px 3px;justify-content:center}
+ .tour-stops button[aria-current]{border-left:0;padding-left:3px;border-bottom:2px solid #326854}
+ .tour-hint{order:7;margin-top:8px}
+ .tour-layout .tools{top:7px;left:7px}
+ .tour-layout .note{font-size:.68rem;padding:2px 5px;line-height:1.18}
+ .map-settings summary{font-size:.74rem;padding:6px 8px}
+ .tour-layout .reset{bottom:31px}
+ .tour-directory{margin-top:14px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
+
+body[data-map=ready] .tour-layout .stage{background:#142439}
+
+.tour-layout .map-error{top:auto;bottom:66px;left:15px;transform:none;text-align:left;max-width:315px;padding:10px 12px;font-size:.76rem;line-height:1.43}
+@media(max-width:650px){.tour-layout .map-error{bottom:55px;left:8px;max-width:min(80%,280px)}}
