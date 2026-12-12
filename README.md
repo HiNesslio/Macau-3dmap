@@ -16,6 +16,17 @@
 | **批量載入模型** | [資產清單（JSON）](dist/city/manifest.json)、[檔案驗證（SHA-256）](SHA256SUMS.txt) |
 | **重現六個導覽鏡位** | [日夜導覽設定](dist/tour-scenes.v1.json) |
 
+## 精細版地標
+
+大三巴牌坊與澳門旅遊塔的 Blender 精修 GLB 可獨立下載。原版保留，導覽仍載入原有模型。
+
+| 地標 | 原版 | 精細版 |
+| --- | --- | --- |
+| 大三巴牌坊 | [原版 GLB](dist/imports/ruins-st-pauls.glb) | [精細版 GLB](dist/refined/ruins-st-pauls.glb) |
+| 澳門旅遊塔 | [原版 GLB](dist/imports/macau-tower.glb) | [精細版 GLB](dist/refined/macau-tower.glb) |
+
+[查看渲染預覽、改動與授權](dist/refined/README.md)
+
 ## 本機開啟
 
 下載並解壓原始碼後，在專案根目錄執行：

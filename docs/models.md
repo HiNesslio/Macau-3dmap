@@ -1,6 +1,8 @@
 # GLB 模型索引
 
-860 個 GLB：391 個地圖建築分區、27 個地標、16 個輕軌站模型、414 個獨立夜間燈光分區或模型，另有 12 個街道、季節佈置及共用夜間 GLB。夜間資產是疊加層，不一定可獨立渲染。
+原有 860 個 GLB：391 個地圖建築分區、27 個地標、16 個輕軌站模型、414 個獨立夜間燈光分區或模型，另有 12 個街道、季節佈置及共用夜間 GLB。夜間資產是疊加層，不一定可獨立渲染。
+
+另有 2 個獨立的 [精細版地標 GLB](../dist/refined/README.md)，不屬於預設導覽載入清單。
 
 ## 地標
 
@@ -28,8 +30,8 @@
 | 青茂口岸 | [m-qingmao-port](../dist/city/m-qingmao-port.glb) |
 | 橫琴口岸 | [m-hengqin-port](../dist/city/m-hengqin-port.glb) |
 | 關閘邊檢大樓 | [m-barrier-terminal](../dist/city/m-barrier-terminal.glb) |
-| 澳門旅遊塔 | [macau-tower](../dist/imports/macau-tower.glb) |
-| 大三巴牌坊 | [ruins-st-pauls](../dist/imports/ruins-st-pauls.glb) |
+| 澳門旅遊塔 | [原版 macau-tower](../dist/imports/macau-tower.glb) · [精細版](../dist/refined/macau-tower.glb) |
+| 大三巴牌坊 | [原版 ruins-st-pauls](../dist/imports/ruins-st-pauls.glb) · [精細版](../dist/refined/ruins-st-pauls.glb) |
 | 關閘拱門 | [barrier-gate](../dist/imports/barrier-gate.glb) |
 | 澳門科學館 | [science-refined](../dist/imports/science-refined.glb) |
 | 議事亭前地 | [senado-facades](../dist/imports/senado-facades.glb) |
